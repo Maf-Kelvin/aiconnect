@@ -26,10 +26,10 @@ import { createdTask, isCallToolResult, stoppedByVisitor, taskEnd } from './task
 import type { CallOutcome, TaskState, ToolCallParams } from './taskShapes.ts';
 
 // The delays before each new subscription after a stream ended, doubling, as many as the attempts the client makes.
-const RECONNECT_DELAYS_MS = [250, 500, 1_000, 2_000, 4_000, 8_000];
+export const RECONNECT_DELAYS_MS = [250, 500, 1_000, 2_000, 4_000, 8_000];
 
 // A stream that stayed open this long was healthy: the next drop starts the delays again.
-const HEALTHY_STREAM_MS = 30_000;
+export const HEALTHY_STREAM_MS = 30_000;
 
 // Follows the task to its end, or null when the client cannot follow it.
 async function followTask(channel: TaskChannel, task: TaskState, signal: AbortSignal): Promise<CallOutcome> {

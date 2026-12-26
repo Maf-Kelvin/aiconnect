@@ -22,13 +22,13 @@
 // told that the tool failed, the model may place the order again.
 
 import {
-  Client, SdkError, SdkErrorCode, SdkHttpError, StreamableHTTPClientTransport,
+  Client, SdkError, SdkErrorCode, SdkHttpError,
 } from '@modelcontextprotocol/client';
 import { DefaultJsonSchemaValidator } from '@modelcontextprotocol/client/_shims';
 import { APPROVAL_TOKEN_META } from './approvalTokenMeta.ts';
 import { IDEMPOTENCY_KEY_META } from './idempotencyKeyMeta.ts';
 import { mcpServerConnected } from './mcpAnnouncement.ts';
-import { legacyResult, runsAsTask, startTask } from './mcpTasks/legacyTasks.ts';
+import { legacyResult, runsAsTask, startTask, TaskResultTransport } from './mcpTasks/legacyTasks.ts';
 import { awaitTask, callOnChannel } from './mcpTasks/modernTasks.ts';
 import { OutputCheck } from './mcpTasks/outputCheck.ts';
 import { TaskChannel } from './mcpTasks/taskChannel.ts';
@@ -212,7 +212,7 @@ export class McpToolSource implements ToolSource {
   private async connect(): Promise<Connection> {
     const client = new Client(this.clientInfo,
       { versionNegotiation: { mode: 'auto' }, jsonSchemaValidator: this.validator });
-    await client.connect(new StreamableHTTPClientTransport(new URL(this.url), { fetch: this.fetch }));
+    await client.connect(new TaskResultTransport(new URL(this.url), { fetch: this.fetch }));
     if (this.announces) {
       mcpServerConnected(this.url);
     }
